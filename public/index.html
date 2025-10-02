@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="card">
+                <h1>🎮 Guessing Game</h1>
+                <p class="subtitle">Play with friends in real-time!</p>
+                
+                <div class="form-group">
+                    <label for="playerName">Your Name</label>
+                    <input type="text" id="playerName" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionId">Session ID</label>
+                    <input type="text" id="sessionId" placeholder="Enter or create session ID" required>
+                </div>
+                
+                <div class="button-group">
+                    <button id="createSessionBtn" class="btn btn-primary">Create Session</button>
+                    <button id="joinSessionBtn" class="btn btn-secondary">Join Session</button>
+                </div>
+                
+                <div id="loginError" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="header">
+                <div class="session-info">
+                    <h2>Session: <span id="currentSessionId"></span></h2>
+                    <p>Players: <span id="playerCount">0</span></p>
+                    <p>Round: <span id="currentRound">0</span></p>
+                </div>
+                <button id="leaveSessionBtn" class="btn btn-danger">Leave Session</button>
+            </div>
+
+            <div class="game-container">
+                <!-- Players Panel -->
+                <div class="panel players-panel">
+                    <h3>👥 Players</h3>
+                    <div id="playersList" class="players-list"></div>
+                    
+                    <h3 style="margin-top: 20px;">🏆 Scoreboard</h3>
+                    <div id="scoreboard" class="scoreboard"></div>
+                </div>
+
+                <!-- Main Game Area -->
+                <div class="panel game-panel">
+                    <!-- Waiting State -->
+                    <div id="waitingState" class="game-state">
+                        <h2>Waiting for Game Master...</h2>
+                        <p id="waitingMessage">Game master is setting up the question.</p>
+                    </div>
+
+                    <!-- Game Master Controls -->
+                    <div id="gameMasterControls" class="game-state" style="display: none;">
+                        <h2>You are the Game Master! 👑</h2>
+                        
+                        <div id="setupControls">
+                            <div class="form-group">
+                                <label for="questionInput">Question</label>
+                                <input type="text" id="questionInput" placeholder="Enter your question">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="answerInput">Answer</label>
+                                <input type="text" id="answerInput" placeholder="Enter the answer">
+                            </div>
+                            
+                            <button id="setQuestionBtn" class="btn btn-primary">Set Question</button>
+                            <button id="startGameBtn" class="btn btn-success" style="display: none;">Start Game</button>
+                            
+                            <div id="questionError" class="error-message"></div>
+                        </div>
+
+                        <div id="observeControls" style="display: none;">
+                            <h3>Game in Progress</h3>
+                            <p class="game-question">Question: <span id="gmQuestion"></span></p>
+                            <p class="game-answer">Answer: <span id="gmAnswer"></span></p>
+                            <div id="timerDisplay" class="timer"></div>
+                        </div>
+                    </div>
+
+                    <!-- Player Game Controls -->
+                    <div id="playerGameControls" class="game-state" style="display: none;">
+                        <h2>Guess the Answer!</h2>
+                        <p class="game-question" id="gameQuestion"></p>
+                        
+                        <div id="timerDisplayPlayer" class="timer"></div>
+                        
+                        <div class="attempts-info">
+                            <p>Attempts remaining: <span id="attemptsRemaining">3</span></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="text" id="guessInput" placeholder="Enter your guess">
+                            <button id="submitGuessBtn" class="btn btn-primary">Submit Guess</button>
+                        </div>
+                        
+                        <div id="guessError" class="error-message"></div>
+                        <div id="guessSuccess" class="success-message"></div>
+                    </div>
+
+                    <!-- Game Ended State -->
+                    <div id="gameEndedState" class="game-state" style="display: none;">
+                        <h2 id="endGameTitle"></h2>
+                        <p id="endGameMessage"></p>
+                        <p class="answer-reveal">Answer: <span id="revealedAnswer"></span></p>
+                    </div>
+
+                    <!-- Chat/Activity Feed -->
+                    <div class="chat-section">
+                        <h3>💬 Activity Feed</h3>
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Type a message...">
+                            <button id="sendChatBtn" class="btn btn-secondary">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
