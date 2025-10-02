@@ -5,13 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Guessing Game</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .icon {
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      .icon-large {
+        width: 24px;
+        height: 24px;
+      }
+    </style>
   </head>
   <body>
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+      <defs>
+        <symbol id="icon-players" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H17c-.8 0-1.54.37-2.01.99L14 10h-2l.99-1.01A2.5 2.5 0 0 0 11 8H9.46a1.5 1.5 0 0 0-1.42 1.37L5.5 16H8v6h2v-6h2v6h2v-6h2v6h2zM12.5 11.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5z"/>
+        </symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M7 4V2C7 1.45 7.45 1 8 1H16C16.55 1 17 1.45 17 2V4H20C20.55 4 21 4.45 21 5S20.55 6 20 6H19V7C19 8.1 18.1 9 17 9H15V10.59C15.71 10.85 16.2 11.5 16.2 12.3V13H18C18.55 13 19 13.45 19 14S18.55 15 18 15H16.2V16C16.2 17.1 15.3 18 14.2 18H9.8C8.7 18 7.8 17.1 7.8 16V15H6C5.45 15 5 14.55 5 14S5.45 13 6 13H7.8V12.3C7.8 11.5 8.29 10.85 9 10.59V9H7C5.9 9 5 8.1 5 7V6H4C3.45 6 3 5.55 3 5S3.45 4 4 4H7M9 3V4H15V3H9M7 6V7C7 7.55 7.45 8 8 8H16C16.55 8 17 7.55 17 7V6H7M9 12.3V16C9 16.55 9.45 17 10 17H14C14.55 17 15 16.55 15 16V12.3C15 11.74 14.55 11.3 14 11.3H10C9.45 11.3 9 11.74 9 12.3Z"/>
+        </symbol>
+        <symbol id="icon-crown" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M12 18C10.9 18 10 17.1 10 16H14C14 17.1 13.1 18 12 18Z"/>
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2M20 16H5.17L4 17.17V4H20V16Z"/>
+        </symbol>
+        <symbol id="icon-gamepad" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M17.5 9C18.88 9 20 7.88 20 6.5S18.88 4 17.5 4S15 5.12 15 6.5S16.12 9 17.5 9M9.5 6C10.88 6 12 4.88 12 3.5S10.88 1 9.5 1S7 2.12 7 3.5S8.12 6 9.5 6M6.5 9C7.88 9 9 7.88 9 6.5S7.88 4 6.5 4S4 5.12 4 6.5S5.12 9 6.5 9M12 15.5C12 13.57 10.43 12 8.5 12S5 13.57 5 15.5S6.57 19 8.5 19S12 17.43 12 15.5M15.5 12C17.43 12 19 13.57 19 15.5S17.43 19 15.5 19S12 17.43 12 15.5S13.57 12 15.5 12M8.5 14C7.67 14 7 14.67 7 15.5S7.67 17 8.5 17S10 16.33 10 15.5S9.33 14 8.5 14M15.5 14C14.67 14 14 14.67 14 15.5S14.67 17 15.5 17S17 16.33 17 15.5S16.33 14 15.5 14Z"/>
+        </symbol>
+      </defs>
+    </svg>
+
     <div class="container">
       <!-- Login Screen -->
       <div id="loginScreen" class="screen active">
         <div class="card">
-          <h1>🎮 Guessing Game</h1>
+          <h1><svg class="icon icon-large"><use href="#icon-gamepad"></use></svg>Guessing Game</h1>
           <p class="subtitle">Play with friends in real-time!</p>
 
           <div class="form-group">
@@ -63,10 +97,10 @@
         <div class="game-container">
           <!-- Players Panel -->
           <div class="panel players-panel">
-            <h3>👥 Players</h3>
+            <h3><svg class="icon"><use href="#icon-players"></use></svg>Players</h3>
             <div id="playersList" class="players-list"></div>
 
-            <h3 style="margin-top: 20px">🏆 Scoreboard</h3>
+            <h3 style="margin-top: 20px"><svg class="icon"><use href="#icon-trophy"></use></svg>Scoreboard</h3>
             <div id="scoreboard" class="scoreboard"></div>
           </div>
 
@@ -84,7 +118,7 @@
               class="game-state"
               style="display: none"
             >
-              <h2>You are the Game Master! 👑</h2>
+              <h2>You are the Game Master! <svg class="icon"><use href="#icon-crown"></use></svg></h2>
 
               <div id="setupControls">
                 <div class="form-group">
@@ -170,7 +204,7 @@
 
             <!-- Chat/Activity Feed -->
             <div class="chat-section">
-              <h3>💬 Activity Feed</h3>
+              <h3><svg class="icon"><use href="#icon-chat"></use></svg>Activity Feed</h3>
               <div id="chatMessages" class="chat-messages"></div>
               <div class="chat-input">
                 <input

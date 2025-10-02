@@ -328,7 +328,7 @@ socket.on('players:updated', (data) => {
         if (player.isGameMaster) {
             const badge = document.createElement('span');
             badge.className = 'player-badge';
-            badge.textContent = '👑 Master';
+            badge.innerHTML = '<svg class="icon" style="width: 12px; height: 12px; margin-right: 4px;"><use href="#icon-crown"></use></svg>Master';
             playerDiv.appendChild(badge);
         }
         
@@ -394,7 +394,7 @@ socket.on('game:started', (data) => {
 // Guess Attempted
 socket.on('guess:attempted', (data) => {
     if (data.isCorrect) {
-        addChatMessage(`${data.playerName} guessed correctly! 🎉`, 'success');
+        addChatMessage(`${data.playerName} guessed correctly!`, 'success');
     } else {
         addChatMessage(`${data.playerName} guessed incorrectly. ${data.attemptsRemaining} attempts remaining.`, 'system');
     }
@@ -406,7 +406,7 @@ socket.on('guess:result', (data) => {
     attemptsRemainingSpan.textContent = attemptsRemaining;
     
     if (data.isCorrect) {
-        showSuccess(guessSuccess, '🎉 Correct! You won!');
+        showSuccess(guessSuccess, 'Correct! You won!');
         submitGuessBtn.disabled = true;
         guessInput.disabled = true;
     } else {
@@ -426,11 +426,11 @@ socket.on('game:ended', (data) => {
     
     if (data.hasWinner) {
         document.getElementById('endGameTitle').textContent = 
-            (socket.id === data.winner.id) ? '🎉 You Won!' : `${data.winner.name} Won!`;
+            (socket.id === data.winner.id) ? 'You Won!' : `${data.winner.name} Won!`;
         document.getElementById('endGameMessage').textContent = 
             `${data.winner.name} got the correct answer and earned 10 points!`;
     } else {
-        document.getElementById('endGameTitle').textContent = '⏰ Time Expired!';
+        document.getElementById('endGameTitle').textContent = 'Time Expired!';
         document.getElementById('endGameMessage').textContent = 
             data.message || 'No one guessed the answer in time.';
     }

@@ -169,7 +169,7 @@ body {
     margin-bottom: 20px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -181,6 +181,11 @@ body {
 .session-info p {
     color: #666;
     margin: 5px 0;
+}
+
+#leaveSessionBtn {
+    align-self: flex-start;
+    margin-top: 0;
 }
 
 .game-container {

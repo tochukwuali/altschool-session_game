@@ -24,3 +24,7 @@ Thumbs.db
 dist/
 build/
 
+# Documentation
+DEPLOYMENT.md
+TECHNICAL_README.md
+
